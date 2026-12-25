@@ -77,7 +77,7 @@ module Elasticity
       @strategy.flush
     end
 
-    # Resfreshes the index, forcing any writes
+    # Refreshes the index, forcing any writes
     def refresh_index
       @strategy.refresh
     end
@@ -122,7 +122,7 @@ module Elasticity
       end
     end
 
-    # Bulk update the specicied attribute of the provided documents
+    # Bulk update the specified attribute of the provided documents
     def bulk_update(documents)
       @strategy.bulk do |b|
         documents.each do |doc|
@@ -143,7 +143,7 @@ module Elasticity
       end
     end
 
-    # Creates a instance of a document from a ElasticSearch hit data.
+    # Creates an instance of a document from ElasticSearch hit data.
     def map_hit(hit)
       attrs = { _id: hit["_id"] }
       attrs.merge!(_score: hit["_score"])

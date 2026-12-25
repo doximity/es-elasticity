@@ -25,7 +25,7 @@ module Elasticity
         if missing?
           @client.index_create(index: @index_name, body: index_def)
         else
-          raise IndexError.new(@index_name, "index already exist")
+          raise IndexError.new(@index_name, "index already exists")
         end
       end
 
